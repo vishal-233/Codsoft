@@ -1,0 +1,44 @@
+import random
+import string
+
+def generate_password(length):
+    if length < 4:
+        print("Password length should be at least 4 for complexity.")
+        return None
+
+    # Characters categories
+    lower = string.ascii_lowercase
+    upper = string.ascii_uppercase
+    digits = string.digits
+    symbols = string.punctuation
+
+    # Ensure password has at least one from each category
+    password = [
+        random.choice(lower),
+        random.choice(upper),
+        random.choice(digits),
+        random.choice(symbols)
+    ]
+
+    # Fill the rest with a mix of all characters
+    all_chars = lower + upper + digits + symbols
+    password += random.choices(all_chars, k=length - 4)
+
+    # Shuffle to avoid predictable pattern
+    random.shuffle(password)
+
+    return "".join(password)
+
+def main():
+    try:
+        length = int(input("Enter desired password length: "))
+    except ValueError:
+        print("Please enter a valid number.")
+        return
+
+    pwd = generate_password(length)
+    if pwd:
+        print("Generated Password:", pwd)
+
+if __name__ == "__main__":
+    main()
